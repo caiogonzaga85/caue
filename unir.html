@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Caue & Vitória — Juntos</title>
+  <style>
+    :root{
+      --bg1:#ff8ba7; --bg2:#ff758f; --bg3:#ffd6e0;
+      --ink:#2d2a2e; --muted:#6b6b6b;
+      --card:#ffffffee; --accent:#ff4d6d; --accent2:#ff7990;
+      --radius:20px; --shadow:0 20px 50px rgba(0,0,0,.15);
+    }
+    body{
+      margin:0; color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3));
+      background-size:200% 200%;
+      animation:bgShift 12s ease-in-out infinite;
+      min-height:100dvh; overflow-x:hidden;
+    }
+    @keyframes bgShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .hearts-layer{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+    .heart{
+      position:absolute; width:18px; height:18px; opacity:.9;
+      transform:translate(-50%,-50%) scale(.85);
+      animation:floatUp 3.8s ease-in forwards;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,.2));
+    }
+    @keyframes floatUp{
+      0%{transform:translate(-50%,20vh) scale(.65); opacity:0}
+      15%{opacity:.95}
+      100%{transform:translate(-50%,-30vh) scale(1.25); opacity:0}
+    }
+
+    main{max-width:980px; margin:0 auto; padding:clamp(16px,5vw,32px)}
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:clamp(16px,4vw,28px); backdrop-filter:blur(8px); position:relative; overflow:hidden}
+    header{text-align:center; margin-bottom:12px}
+    h1{margin:0 0 6px; font-size:clamp(24px,3.6vw,36px)}
+    .lead{margin:0; color:var(--muted); font-size:clamp(14px,2.4vw,16px)}
+
+    .final-photo{
+      width:100%; border-radius:18px; display:block; background:#fff;
+      aspect-ratio: 4/3; object-fit:cover;
+      box-shadow:0 14px 32px rgba(0,0,0,.18);
+      transform:scale(.98); opacity:0; animation:showIn .6s ease forwards .1s;
+    }
+    @keyframes showIn{
+      to{transform:scale(1); opacity:1}
+    }
+
+    .message{
+      margin-top:14px; background:#fff; border-radius:16px; padding:16px 18px;
+      color:#554d50; line-height:1.65; box-shadow:0 10px 24px rgba(0,0,0,.1);
+      transform:translateY(10px); opacity:0; animation:rise .6s ease forwards .25s;
+    }
+    @keyframes rise{ to{ transform:translateY(0); opacity:1 } }
+    .actions{display:flex; gap:10px; justify-content:center; margin-top:12px}
+    .btn{
+      appearance:none; border:none; cursor:pointer; padding:12px 20px; border-radius:999px;
+      font-weight:800; letter-spacing:.3px; color:#fff;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow:0 10px 22px rgba(0,0,0,.14); text-decoration:none;
+      transition:transform .12s ease, box-shadow .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    footer{text-align:center; margin-top:14px; color:#8c8286; font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main>
+    <div class="card" role="region" aria-label="Cauê e Vítoria - Página Juntos">
+      <header>
+        <h1>Cauê & Vitória</h1>
+        <p class="lead">Meu bem.</p>
+      </header>
+
+      <!-- FOTO DOS DOIS JUNTOS -->
+      <img class="final-photo" src="img/juntos.jpeg" height="900" alt="Cauê e Vitória juntos"/>
+
+      <!-- TEXTO BONITO -->
+      <div class="message">
+         A gente se escolhe todos os dias. E que seja sempre assim, leve, com risadas, coragem pros nossos planos e cuidado em cada detalhe. Onde você chega, eu cresço, onde você sonha, eu construo junto. Que nossa história continue cheia de momentos bons, inesquecíveis e muito nossos. Eu te amo, você é minha sorte💖💖
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="./index.html">← Voltar</a>
+      </div>
+
+      <footer>Com amor, Cauê. </footer>
+    </div>
+  </main>
+
+  <script>
+    // Corações de fundo ao carregar a página
+    const heartsLayer = document.getElementById('heartsLayer');
+    function heart(x,hue){
+      const el=document.createElement('div');
+      el.className='heart'; el.style.left=x+'px'; el.style.bottom='-20px';
+      const color=`hsl(${hue},88%,60%)`;
+      el.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="${color}" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-6.716-4.313-9.428-7.025C.859 12.262 0 10.84 0 9.285 0 6.91 1.91 5 4.286 5c1.356 0 2.664.61 3.514 1.667L12 10.5l4.2-3.833A4.712 4.712 0 0 1 19.714 5C22.09 5 24 6.91 24 9.285c0 1.556-.859 2.977-2.572 4.69C18.716 16.687 12 21 12 21z"/></svg>`;
+      heartsLayer.appendChild(el); setTimeout(()=>el.remove(),3800);
+    }
+    function burst(){
+      const w=innerWidth;
+      for(let i=0;i<24;i++){
+        const x=Math.random()*w*0.9+w*0.05;
+        const hue=330+Math.random()*30;
+        setTimeout(()=>heart(x,hue), i*60);
+      }
+    }
+    // solta ao entrar e de tempos em tempos
+    burst(); setInterval(burst, 4200);
+  </script>
+</body>
+</html>
+``
